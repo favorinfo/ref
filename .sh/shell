@@ -1,0 +1,23 @@
+#!/bin/bash
+
+log=log
+data=data
+
+: > $log
+
+_new(){
+    u=$1 && shift
+    for i in $@; do
+        cat > $i <<EOF
+<head>
+    <meta http-equiv="refresh" content="0;url=$u">
+</head>
+EOF
+    echo "$i" >> $log
+done
+}
+
+cat $data | while read -r i; do
+    echo "----> $i"
+    _new $i
+done
