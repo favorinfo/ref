@@ -7,5 +7,5 @@ with open('data') as f:
         l = line.split()
         url = l[0]
         for i in l[1:]:
-            with open('../'+i, 'w') as w:
+            with open('pub/'+i, 'w') as w:
                 w.write(f'<head><meta http-equiv="refresh" content="0;url={url}"></head>')
